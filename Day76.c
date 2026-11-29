@@ -1,0 +1,19 @@
+/* Q126: Ask the user for a filename. Check if it exists by trying to open it in read mode. If the file pointer is NULL, print an error message; otherwise, read and display its content. */
+#include <stdio.h>
+int main() 
+{
+    char filename[100], line[256];
+    scanf("%99s", filename);
+
+    FILE *fp = fopen(filename, "r");
+    if (fp == NULL) {
+        printf("Error: File does not exist.\n");
+    } else {
+        while (fgets(line, sizeof(line), fp) != NULL) {
+            printf("%s", line);
+        }
+        fclose(fp);
+    }
+
+    return 0;
+}
